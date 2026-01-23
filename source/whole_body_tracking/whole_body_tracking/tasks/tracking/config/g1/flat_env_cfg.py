@@ -25,11 +25,11 @@ class G1FlatEnvCfg(TrackingEnvCfg):
             "left_shoulder_roll_link",
             "left_elbow_link",
             # "left_wrist_yaw_link",
-            "left_wrist_roll_rubber_hand" # 23DoF version
+            "left_wrist_roll_rubber_hand", # 23DoF version
             "right_shoulder_roll_link",
             "right_elbow_link",
             # "right_wrist_yaw_link",
-            "right_wrist_roll_rubber_hand" # 23DoF version
+            "right_wrist_roll_rubber_hand", # 23DoF version
         ]
 
 
