@@ -4,13 +4,14 @@
 
     # Usage
     python csv_to_npz.py --input_file LAFAN/dance1_subject2.csv --input_fps 30 --frame_range 122 722 \
-    --output_file ./motions/dance1_subject2.npz --output_fps 50
+    --output_file ./motions/dance1_subject2.npz --output_fps 50 --dof 23
 """
 
 """Launch Isaac Sim Simulator first."""
 
 import argparse
 import numpy as np
+import os
 
 from isaaclab.app import AppLauncher
 
@@ -30,11 +31,15 @@ parser.add_argument(
 )
 parser.add_argument("--output_name", type=str, required=True, help="The name of the motion npz file.")
 parser.add_argument("--output_fps", type=int, default=50, help="The fps of the output motion.")
+parser.add_argument("--dof", type=int, default=23, choices=[23, 29], help="G1 DoF version: 23 or 29 (default: 23)")
 
 # append AppLauncher cli args
 AppLauncher.add_app_launcher_args(parser)
 # parse the arguments
 args_cli = parser.parse_args()
+
+# Set G1_DOF environment variable before importing robot modules
+os.environ["G1_DOF"] = str(args_cli.dof)
 
 # launch omniverse app
 app_launcher = AppLauncher(args_cli)
@@ -55,7 +60,7 @@ from isaaclab.utils.math import axis_angle_from_quat, quat_conjugate, quat_mul, 
 ##
 # Pre-defined configs
 ##
-from whole_body_tracking.robots.g1 import G1_CYLINDER_CFG
+from whole_body_tracking.robots.g1 import G1_CYLINDER_CFG, get_g1_joint_names
 
 
 @configclass
@@ -323,43 +328,9 @@ def main():
     # Play the simulator
     sim.reset()
     # Now we are ready!
-    print("[INFO]: Setup complete...")
-    # Run the simulator
-    run_simulator(
-        sim,
-        scene,
-        joint_names=[
-            "left_hip_pitch_joint",
-            "left_hip_roll_joint",
-            "left_hip_yaw_joint",
-            "left_knee_joint",
-            "left_ankle_pitch_joint",
-            "left_ankle_roll_joint",
-            "right_hip_pitch_joint",
-            "right_hip_roll_joint",
-            "right_hip_yaw_joint",
-            "right_knee_joint",
-            "right_ankle_pitch_joint",
-            "right_ankle_roll_joint",
-            "waist_yaw_joint",
-            "waist_roll_joint",
-            "waist_pitch_joint",
-            "left_shoulder_pitch_joint",
-            "left_shoulder_roll_joint",
-            "left_shoulder_yaw_joint",
-            "left_elbow_joint",
-            "left_wrist_roll_joint",
-            "left_wrist_pitch_joint",
-            "left_wrist_yaw_joint",
-            "right_shoulder_pitch_joint",
-            "right_shoulder_roll_joint",
-            "right_shoulder_yaw_joint",
-            "right_elbow_joint",
-            "right_wrist_roll_joint",
-            "right_wrist_pitch_joint",
-            "right_wrist_yaw_joint",
-        ],
-    )
+    print(f"[INFO]: Setup complete with {args_cli.dof} DoF configuration...")
+    # Run the simulator with appropriate joint names for the DoF version
+    run_simulator(sim, scene, joint_names=get_g1_joint_names(args_cli.dof))
 
 
 if __name__ == "__main__":
