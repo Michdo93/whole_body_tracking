@@ -41,4 +41,7 @@ _build
 *.npz
 
 **/assets/
+# Allow unitree_description with custom G1 23dof support
+!source/whole_body_tracking/whole_body_tracking/assets/
+!source/whole_body_tracking/whole_body_tracking/assets/unitree_description/
 artifacts/

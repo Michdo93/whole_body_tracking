@@ -18,7 +18,7 @@ state-of-the-art motion quality on real-world deployment and steerable test-time
 controllers.
 
 This repo covers the motion tracking training in BeyondMimic. **You should be able to
-train any sim-to-real-ready motion in the LAFAN1 dataset, without tuning any parameters**.
+train any sim-to-real-ready motion in the LAFAN1 dataset either for the 23DoF or 29DoF G1, without tuning any parameters**.
 
 For sim-to-sim and sim-to-real deployment, please refer to
 the [motion_tracking_controller](https://github.com/HybridRobotics/motion_tracking_controller).
@@ -43,18 +43,9 @@ git clone git@github.com:HybridRobotics/whole_body_tracking.git
 git clone https://github.com/HybridRobotics/whole_body_tracking.git
 ```
 
-- Pull the robot description files from GCS
-
-```bash
-# Enter the repository
-cd whole_body_tracking
-# Rename all occurrences of whole_body_tracking (in files/directories) to your_fancy_extension_name
-curl -L -o unitree_description.tar.gz https://storage.googleapis.com/qiayuanl_robot_descriptions/unitree_description.tar.gz && \
-tar -xzf unitree_description.tar.gz -C source/whole_body_tracking/whole_body_tracking/assets/ && \
-rm unitree_description.tar.gz
-```
-
 - Using a Python interpreter that has Isaac Lab installed, install the library
+
+> **Note:** The robot description files (including custom G1 23dof support) are now included in the repository under `source/whole_body_tracking/whole_body_tracking/assets/unitree_description/`. No separate download is needed.
 
 ```bash
 python -m pip install -e source/whole_body_tracking
@@ -86,7 +77,8 @@ Note: The reference motion should be retargeted and use generalized coordinates 
   acceleration) via forward kinematics,
 
 ```bash
-python scripts/csv_to_npz.py --input_file {motion_name}.csv --input_fps 30 --output_name {motion_name} --headless
+
+python scripts/csv_to_npz.py --input_file /path/to/{motion_name}.csv --input_fps 30 --output_name {motion_name} --headless
 ```
 
 This will automatically upload the processed motion file to the WandB registry with output name {motion_name}.
